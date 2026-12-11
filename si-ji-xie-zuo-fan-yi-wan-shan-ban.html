@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>四级写作翻译完善版</title>
+<style>
+:root{--bg:#f3f5f8;--card:#ffffff;--ink:#182230;--muted:#5a6a82;--line:#dde3ec;--accent:#b91c1c;--chip:#eef2f7;--mark:#ffe066;--en:#1e3a5f}
+@media (prefers-color-scheme:dark){:root{--bg:#10141c;--card:#1a2130;--ink:#e8edf5;--muted:#9fb0c7;--line:#2c3850;--accent:#f87171;--chip:#232e45;--mark:#8a6d00;--en:#a8c8f0}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 48px}
+h1{font-size:28px;line-height:1.3;margin:22px 0 8px}h2{font-size:22px;line-height:1.35;margin:0}h3{font-size:17px;margin:22px 0 8px}h4{font-size:15px;margin:18px 0 6px}
+p{margin:8px 0}.small{font-size:13px;color:var(--muted)}.en{font-family:Georgia,"Times New Roman",serif;color:var(--en)}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.method{background:#fff7d6;color:#5c4a00;border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 0}
+@media (prefers-color-scheme:dark){.method{background:#3a320f;color:#ffe9a0}}
+.searchbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0 8px}
+.searchrow{display:flex;gap:8px}.searchrow input{flex:1;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--card);color:var(--ink)}
+button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;cursor:pointer}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.toc a{display:inline-flex;align-items:center;min-height:38px;padding:4px 12px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600}
+section.module{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:18px 0}
+.mhead{border-radius:12px;padding:12px 14px;margin:-4px -4px 12px}.mhead .do{font-size:13.5px;margin-top:6px;opacity:.92}
+.c1{background:#fde8e8}.c2{background:#e0eaff}.c3{background:#e6f4ea}.c4{background:#fff3d6}.c5{background:#f3e8fd}.c6{background:#dff6f3}.c7{background:#ffe9d9}.c8{background:#e8f0fe}.c9{background:#fde8f3}.c10{background:#e6e0ff}
+@media (prefers-color-scheme:dark){.c1,.c2,.c3,.c4,.c5,.c6,.c7,.c8,.c9,.c10{background:#26314a;color:#e8edf5}}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}th{background:var(--chip);font-weight:700}
+@media(max-width:640px){table,thead,tbody,tr,td{display:block}thead{display:none}tr{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:10px 0}td{border:none;padding:3px 0}td::before{content:attr(data-l)"：";font-weight:700;color:var(--muted);font-size:12px}}
+.star{color:#d97706;font-weight:700;overflow-wrap:anywhere;word-break:break-word}h3,p,div,span{overflow-wrap:anywhere}
+.rep{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;font-size:14.5px}.rep b{color:var(--accent)}.arrow{color:#d97706;font-weight:900;padding:0 4px}
+.warn{font-size:13.5px;color:var(--muted)}.warn b{color:var(--accent)}
+.tpl{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.tpl .en{font-size:16px;font-weight:700}
+.essay{background:var(--chip);border-radius:12px;padding:14px;margin:10px 0}.essay p{font-family:Georgia,serif;font-size:16.5px;line-height:1.85;color:var(--en)}
+.sent{padding:8px 0;border-bottom:1px dashed var(--line);font-size:14.5px}.sent:last-child{border:none}.tag{display:inline-block;background:var(--accent);color:#fff;font-size:11px;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:2px}
+.sent .en{font-weight:600}
+mark{background:var(--mark);padding:0 1px;border-radius:2px}
+.checklist{list-style:none;padding:0}.checklist li{padding:7px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;font-size:14.5px}.checklist li::before{content:"☐ ";color:var(--muted)}
+.kcard{background:#fff7d6;color:#4a3a00;border-radius:12px;padding:14px;font-size:14.5px}
+@media (prefers-color-scheme:dark){.kcard{background:#3a320f;color:#ffe9a0}}
+#toTop{position:fixed;right:14px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 16px);z-index:30;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+details{margin:8px 0}summary{min-height:40px;cursor:pointer;font-weight:700;padding:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<h1>四级写作 + 翻译完善版（文章最终版）</h1>
+<p class="small">普通文章连续阅读 · 彩色区块 · 替换词箭头同行 · 范文整篇呈现并逐句对照翻译</p>
+<div class="lead">
+<p><b>底稿说明：</b>以13:30详细版为底稿，已合并第二轮17个来源与中高级补充8个来源；押题为UP主/备考观点，非官方；整理日期2026-12-11。例句与范文为备考自编句，非官方范文。押题只作补充，不能替代高频主题覆盖。</p>
+<div class="method"><b>使用方法：</b>先记搭配再记中文；一句只升级1—2个词；看宾语类型；固定译法不自创；遮中文说搭配自测；每篇作文用2—3个高级替换；每段用1个连接词；翻译主干正确优先；写对优先于写好；生僻词拼错不如常用词写对。</div>
+</div>
+
+<div class="searchbar">
+<div class="searchrow"><input id="q" type="search" placeholder="输入关键词搜索，如 rural" aria-label="搜索关键词"><button id="doSearch">搜索</button><button id="clearSearch">清除</button></div>
+<p class="small" id="searchInfo">在手机浏览器里打开本页，输入词就能搜到并高亮，点结果会自动跳过去。</p>
+<div class="btnrow"><button id="expandAll">展开全部</button><button id="collapseAll">折叠全部</button></div>
+</div>
+
+<nav class="toc" aria-label="模块目录">
+<a href="#m1">模块1 押题</a><a href="#m2">模块2 词汇替换</a><a href="#m3">模块3 句式模板</a><a href="#m4">模块4 连接词</a><a href="#m5">模块5 范文</a><a href="#m6">模块6 翻译段</a><a href="#m7">模块7 语法急救</a><a href="#m8">模块8 练习闭环</a><a href="#m9">模块9 应用文</a><a href="#m10">模块10 速览</a>
+</nav>
+
+<!-- 模块1 -->
+<section class="module" id="m1">
+<div class="mhead c1"><h2>模块1 高频主题与押题</h2><p class="do"><b>这个区块做什么：</b>只看押题排序，决定优先练哪几篇；押题非官方。</p></div>
+<p>可信度定义：高＝多来源重复且符合四级常见主题；中＝单一来源或多来源但主题较散；低＝UP主个人预测。来源类型与整理日期统一说明，避免每条重复：下表来源为UP主预测/多来源备考归纳，整理日期均为2026-12-11。</p>
+<table><thead><tr><th>主题</th><th>中文要点</th><th>核心英文词块</th><th>对应范文/翻译</th><th>可信度</th><th>必背等级</th></tr></thead><tbody>
+<tr><td data-l="主题">短视频与信息碎片化</td><td data-l="要点">注意力下降、深度阅读</td><td data-l="词块">fragmented information 碎片信息；attention span 注意力时长；deep reading 深度阅读</td><td data-l="对应">范文2</td><td data-l="可信度">高</td><td data-l="等级"><span class="star">★★★必背</span></td></tr>
+<tr><td data-l="主题">时间管理与情绪压力</td><td data-l="要点">计划、优先级、压力</td><td data-l="词块">manage time well 管理时间；set priorities 分清轻重；relieve pressure 缓解压力</td><td data-l="对应">范文1</td><td data-l="可信度">高</td><td data-l="等级"><span class="star">★★★必背</span></td></tr>
+<tr><td data-l="主题">AI与独立思考/诚信</td><td data-l="要点">工具不替代思考</td><td data-l="词块">independent thinking 独立思考；rely on AI 依赖AI；academic integrity 学术诚信</td><td data-l="对应">范文3</td><td data-l="可信度">高</td><td data-l="等级"><span class="star">★★★必背</span></td></tr>
+<tr><td data-l="主题">课堂收手机（与理性消费二选一）</td><td data-l="要点">专注自律／预算</td><td data-l="词块">put away phones 收起手机；monthly budget 月预算；daily spending 日常开支</td><td data-l="对应">范文4</td><td data-l="可信度">中</td><td data-l="等级"><span class="star">★★★必背</span></td></tr>
+<tr><td data-l="主题">绿色出行建议信</td><td data-l="要点">环保、校园建议</td><td data-l="词块">green travel 绿色出行；carbon emissions 碳排放；parking spaces 停车位</td><td data-l="对应">范文5</td><td data-l="可信度">中</td><td data-l="等级"><span class="star">★★★必背</span></td></tr>
+<tr><td data-l="主题">工匠精神（与课外阅读二选一）</td><td data-l="要点">细节坚持／阅读</td><td data-l="词块">craftsmanship 工匠精神；extracurricular reading 课外阅读</td><td data-l="对应">范文6</td><td data-l="可信度">中</td><td data-l="等级"><span class="star">★★了解</span></td></tr>
+<tr><td data-l="主题">健康身心</td><td data-l="要点">运动、睡眠、求助</td><td data-l="词块">physical and mental well-being 身心良好；regular exercise 规律锻炼</td><td data-l="对应">范文7</td><td data-l="可信度">高</td><td data-l="等级"><span class="star">★★★必背</span></td></tr>
+<tr><td data-l="主题">志愿服务与社会责任</td><td data-l="要点">社区服务</td><td data-l="词块">volunteer service 志愿服务；sense of responsibility 责任感</td><td data-l="对应">范文8</td><td data-l="可信度">中</td><td data-l="等级"><span class="star">★★了解</span></td></tr>
+<tr><td data-l="主题">职业实践与实习</td><td data-l="要点">实习、沟通、团队</td><td data-l="词块">internship 实习；bridge the gap 弥合差距；teamwork 团队合作</td><td data-l="对应">范文9</td><td data-l="可信度">中</td><td data-l="等级"><span class="star">★★了解</span></td></tr>
+<tr><td data-l="主题">文化交流</td><td data-l="要点">讲好中国故事</td><td data-l="词块">cultural exchange 文化交流；cultural confidence 文化自信</td><td data-l="对应">范文10</td><td data-l="可信度">高</td><td data-l="等级"><span class="star">★★★必背</span></td></tr>
+<tr><td data-l="主题">家宴</td><td data-l="要点">团聚象征</td><td data-l="词块">family feast 家宴；reunion 团聚</td><td data-l="对应">翻译段1</td><td data-l="可信度">中</td><td data-l="等级"><span class="star">★★★必背</span></td></tr>
+<tr><td data-l="主题">中国短剧出海</td><td data-l="要点">海外走红</td><td data-l="词块">short drama 短剧；go viral 走红；overseas viewers 海外观众</td><td data-l="对应">翻译段2</td><td data-l="可信度">中</td><td data-l="等级"><span class="star">★★★必背</span></td></tr>
+<tr><td data-l="主题">国潮与非遗</td><td data-l="要点">文化自信、数字保护</td><td data-l="词块">China-chic 国潮；intangible cultural heritage 非物质文化遗产</td><td data-l="对应">翻译段3</td><td data-l="可信度">中</td><td data-l="等级"><span class="star">★★了解</span></td></tr>
+<tr><td data-l="主题">中医养生与低碳</td><td data-l="要点">预防、低碳生活</td><td data-l="词块">traditional Chinese medicine 中医；health preservation 养生；low-carbon 低碳</td><td data-l="对应">翻译段4</td><td data-l="可信度">中</td><td data-l="等级"><span class="star">★★了解</span></td></tr>
+<tr><td data-l="主题">智慧养老与乡村振兴</td><td data-l="要点">老龄化、农村发展</td><td data-l="词块">smart elderly care 智慧养老；rural revitalization 乡村振兴</td><td data-l="对应">翻译段5</td><td data-l="可信度">中</td><td data-l="等级"><span class="star">★★了解</span></td></tr>
+<tr><td data-l="主题">教育/科技/环保/文化/健康/社会/职业</td><td data-l="要点">高频主题清单</td><td data-l="词块">见模块2词块与模块5范文槽位</td><td data-l="对应">范文1—10</td><td data-l="可信度">高</td><td data-l="等级"><span class="star">★★★必背</span></td></tr>
+</tbody></table>
+<h3>原编号 → 新编号映射表</h3>
+<p>旧材料与本版对照，避免押题表对不上：短视频旧范文7→新范文2；绿色出行建议信旧范文4→新范文5；时间管理旧范文1→新范文1。其余范文为本版补全编号。</p>
+<table><thead><tr><th>原编号</th><th>新编号</th><th>主题</th></tr></thead><tbody>
+<tr><td data-l="原">原范文1</td><td data-l="新">范文1</td><td data-l="主题">时间管理</td></tr>
+<tr><td data-l="原">原范文7</td><td data-l="新">范文2</td><td data-l="主题">短视频与信息碎片化</td></tr>
+<tr><td data-l="原">补全</td><td data-l="新">范文3</td><td data-l="主题">AI与独立思考</td></tr>
+<tr><td data-l="原">补全</td><td data-l="新">范文4</td><td data-l="主题">课堂收手机（理性消费为可替换段）</td></tr>
+<tr><td data-l="原">原范文4</td><td data-l="新">范文5</td><td data-l="主题">绿色出行建议信</td></tr>
+<tr><td data-l="原">补全</td><td data-l="新">范文6</td><td data-l="主题">工匠精神（课外阅读为可替换段）</td></tr>
+<tr><td data-l="原">补全</td><td data-l="新">范文7</td><td data-l="主题">健康身心</td></tr>
+<tr><td data-l="原">补全</td><td data-l="新">范文8</td><td data-l="主题">志愿服务</td></tr>
+<tr><td data-l="原">补全</td><td data-l="新">范文9</td><td data-l="主题">职业实践与实习</td></tr>
+<tr><td data-l="原">补全</td><td data-l="新">范文10</td><td data-l="主题">文化交流</td></tr>
+</tbody></table>
+</section>
+<!-- 模块2 -->
+<section class="module" id="m2">
+<div class="mhead c2"><h2>模块2 词汇替换升级（近义升级，不是万能替换）</h2><p class="do"><b>这个区块做什么：</b>背高级替换，每篇用2—3个；先看语义和搭配，再决定能不能换。</p></div>
+<div class="method"><b>重要提醒：</b>本模块是“近义升级”，不是万能替换。每个词都给出不可替换场景；语义对不上时，宁可用基础词写对。方法：先记搭配再记中文；一句只升级1—2个词；看宾语类型；固定译法不自创；遮中文说搭配自测。</div>
+
+<h3>2.1 形容词类</h3>
+<div class="rep">good for <span class="arrow">→</span> <b>conducive to</b> 有利于。搭配：be conducive to health / to doing。例句：<span class="en">Exercise is conducive to health.</span> 运动有利于健康。<p class="warn"><b>误用/不可替换：</b>to是介词，后接名词/动名词；只说“对某人好”时用good for更自然。</p></div>
+<div class="rep">important <span class="arrow">→</span> <b>indispensable / crucial / essential</b> 不可或缺／至关重要／必不可少。搭配：be indispensable to；be essential for。例句：<span class="en">Sleep is essential for memory.</span> 睡眠对记忆必不可少。<p class="warn"><b>误用：</b>语气强，勿滥用；普通“重要的会议”用important即可。</p></div>
+<div class="rep">common <span class="arrow">→</span> <b>prevalent</b> 普遍盛行。搭配：be prevalent among / in。例句：<span class="en">Online shopping is prevalent among young people.</span> 网购在年轻人中很普遍。<p class="warn"><b>不可替换：</b>指现象盛行；“一个人很受欢迎”是popular。</p></div>
+<div class="rep">big <span class="arrow">→</span> <b>substantial / significant</b> 显著的／重大的。搭配：a substantial improvement；significant progress。例句：<span class="en">Regular practice brings substantial improvement.</span> 规律练习带来显著进步。<p class="warn"><b>不可替换：</b>不指体积大；“大房间”是large/spacious room。</p></div>
+<div class="rep">bad <span class="arrow">→</span> <b>detrimental / harmful</b> 有害的。搭配：be detrimental to health。例句：<span class="en">Excessive screen time is detrimental to eyesight.</span> 过度屏幕时间有害视力。<p class="warn"><b>误用：</b>介词固定to；“坏天气/坏人”不用detrimental。</p></div>
+<div class="rep">useful <span class="arrow">→</span> <b>practical</b> 实用的。搭配：practical skills / advice。例句：<span class="en">The course offers practical skills.</span> 这门课提供实用技能。<p class="warn"><b>注意：</b>practical＝实用的；与instrumental语义不同，分开记。</p></div>
+<div class="rep">important in effect <span class="arrow">→</span> <b>instrumental in</b> 在……中起重要作用。搭配：be instrumental in doing。例句：<span class="en">Reading is instrumental in broadening horizons.</span> 阅读在开阔眼界方面起重要作用。<p class="warn"><b>不可替换：</b>不是useful的通用替换；主语须是起作用的因素，in后接动名词。</p></div>
+<div class="rep">deep (influence) <span class="arrow">→</span> <b>profound</b> 深远的。搭配：a profound influence / impact。例句：<span class="en">Technology has had a profound impact on education.</span> 科技对教育产生了深远影响。<p class="warn"><b>不可替换：</b>不形容水深、颜色深；日常“深”仍用deep。</p></div>
+<div class="rep">convincing <span class="arrow">→</span> <b>compelling</b> 有说服力的。搭配：compelling evidence / reason。例句：<span class="en">The report provides compelling evidence.</span> 报告提供了有说服力的证据。<p class="warn"><b>注意：</b>多修饰证据、理由、故事；不等于“强迫的”。</p></div>
+<div class="rep">unavoidable <span class="arrow">→</span> <b>inevitable</b> 不可避免的。搭配：an inevitable trend；it is inevitable that。例句：<span class="en">Aging is an inevitable trend in many countries.</span> 老龄化是许多国家不可避免的趋势。<p class="warn"><b>误用：</b>注意拼写；不要与unavoidable在一句里堆叠。</p></div>
+
+<h3>2.2 动词类</h3>
+<div class="rep">improve <span class="arrow">→</span> <b>enhance</b> 提升、增强。搭配：enhance ability / quality / efficiency。例句：<span class="en">Practice can enhance our writing ability.</span> 练习能提升我们的写作能力。<p class="warn"><b>注意：</b>enhance接能力、质量、效率；健康好转用improve。</p></div>
+<div class="rep">develop (a quality) <span class="arrow">→</span> <b>foster</b> 培养（品质/关系）。搭配：foster creativity / cooperation / a sense of。例句：<span class="en">Reading fosters creativity and independent thinking.</span> 阅读培养创造力和独立思考。<p class="warn"><b>foster≠improve：</b>不能说foster my English score。</p></div>
+<div class="rep">develop (a habit) <span class="arrow">→</span> <b>cultivate</b> 培养（习惯/能力）。搭配：cultivate good habits / a healthy lifestyle。例句：<span class="en">Students should cultivate the habit of regular exercise.</span> 学生应培养规律锻炼的习惯。<p class="warn"><b>cultivate≠improve：</b>接习惯、生活方式；提升分数用improve/enhance。</p></div>
+<div class="rep">solve <span class="arrow">→</span> <b>tackle / address</b> 应对／处理难题。搭配：tackle the problem of；address a challenge。例句：<span class="en">We must tackle air pollution without delay.</span> 我们必须毫不拖延地应对空气污染。<p class="warn"><b>注意：</b>接难题、挑战；普通小事不用tackle，更不写tackle with。</p></div>
+<div class="rep">reduce (suffering) <span class="arrow">→</span> <b>alleviate</b> 缓解、减轻。搭配：alleviate pressure / poverty / pain。例句：<span class="en">Public transport can alleviate traffic congestion.</span> 公共交通能缓解交通拥堵。<p class="warn"><b>注意：</b>alleviate是减轻程度，不等于彻底solve。</p></div>
+<div class="rep">help (a process) <span class="arrow">→</span> <b>facilitate</b> 促进、使便利。搭配：facilitate learning / communication。例句：<span class="en">Technology facilitates learning.</span> 科技促进学习。<p class="warn"><b>结构区别：</b>help sb (to) do sth；facilitate后接名词，不写facilitate sb to do。</p></div>
+<div class="rep">help (contribute) <span class="arrow">→</span> <b>contribute to</b> 有助于、促成。搭配：contribute to growth / to doing。例句：<span class="en">Exercise contributes to better sleep.</span> 运动有助于改善睡眠。<p class="warn"><b>误用：</b>to是介词，后接名词/动名词；不写contributes to do。</p></div>
+<div class="rep">make (able) <span class="arrow">→</span> <b>enable</b> 使能够。搭配：enable sb to do sth。例句：<span class="en">AI enables us to learn faster.</span> AI使我们学得更快。<p class="warn"><b>enable≠make：</b>enable强调使有能力；make sb do带强制/致使，不可互换。</p></div>
+<div class="rep">make (want to) <span class="arrow">→</span> <b>encourage / inspire</b> 鼓励／激发。搭配：encourage sb to do；inspire sb to do。例句：<span class="en">Teachers encourage students to ask questions.</span> 老师鼓励学生提问。<p class="warn"><b>encourage/inspire≠make：</b>是鼓励、激发意愿，不是致使。</p></div>
+<div class="rep">stop / weaken <span class="arrow">→</span> <b>hinder / undermine</b> 阻碍／削弱。搭配：hinder sb from doing；undermine confidence。例句：<span class="en">Fake news undermines public trust.</span> 假新闻削弱公众信任。<p class="warn"><b>注意：</b>hinder后from不能丢；undermine语气重，指从根基损害。</p></div>
+
+<h3>2.3 名词与数量类</h3>
+<div class="rep">many <span class="arrow">→</span> <b>a growing number of / numerous</b> 越来越多的／众多的。例句：<span class="en">A growing number of students use AI tools.</span> 越来越多的学生使用AI工具。<p class="warn"><b>注意：</b>后接可数名词复数；不可数用a growing amount of。</p></div>
+<div class="rep">most students <span class="arrow">→</span> <b>the majority of students</b> 大多数学生。例句：<span class="en">The majority of students support the plan.</span> 大多数学生支持该计划。<p class="warn"><b>注意：</b>限定学生群体时用；泛指人们仍用most people。</p></div>
+<div class="rep">thing / problem <span class="arrow">→</span> <b>issue / challenge</b> 问题／挑战。搭配：address an issue；face a challenge。例句：<span class="en">We face the challenge of time management.</span> 我们面临时间管理的挑战。<p class="warn"><b>注意：</b>issue偏议题，challenge偏需克服的困难；具体故障仍用problem。</p></div>
+
+<h3>2.4 观点表达类</h3>
+<div class="rep">show (prove) <span class="arrow">→</span> <b>demonstrate</b> 证明、表明（有证据）。例句：<span class="en">The survey demonstrates that exercise improves mood.</span> 调查表明锻炼能改善情绪。<p class="warn"><b>注意：</b>需证据支撑；个人观点用argue/believe更稳。</p></div>
+<div class="rep">show (reflect) <span class="arrow">→</span> <b>reflect</b> 反映（变化/状态）。例句：<span class="en">The trend reflects a shift in reading habits.</span> 这一趋势反映了阅读习惯的转变。<p class="warn"><b>注意：</b>不能替代demonstrate的“证明”。</p></div>
+<div class="rep">show (indicate) <span class="arrow">→</span> <b>indicate</b> 表明、显示（迹象/数据）。例句：<span class="en">Surveys indicate that students value practical skills.</span> 调查表明学生重视实用技能。<p class="warn"><b>注意：</b>多用于数据、迹象；三者分开记，不可随意互替。</p></div>
+<div class="rep">think <span class="arrow">→</span> <b>argue / hold the view that</b> 认为、主张。例句：<span class="en">I hold the view that balance matters most.</span> 我认为平衡最重要。<p class="warn"><b>注意：</b>正式议论文可用；日常“我想去”仍用want/think。</p></div>
+
+<h3>2.5 利弊与固定词组类</h3>
+<div class="rep">重视 <span class="arrow">→</span> <b>attach great importance to</b> 高度重视。例句：<span class="en">The government attaches great importance to a healthy diet.</span> 政府高度重视健康饮食。<p class="warn"><b>注意：</b>healthy diet前加a；to是介词；主语单数用attaches。</p></div>
+<div class="rep">家宴 <span class="arrow">→</span> <b>family feast / family dinner</b>。例句：<span class="en">A family feast symbolizes happiness and reunion.</span> 家宴象征幸福与团圆。<p class="warn"><b>注意：</b>“年夜饭”才是family reunion dinner。</p></div>
+<div class="rep">乡村振兴 <span class="arrow">→</span> <b>rural revitalization</b>。例句：<span class="en">Rural revitalization has improved farmers' incomes.</span> 乡村振兴提高了农民收入。<p class="warn"><b>注意：</b>固定译法不自创；注意拼写。</p></div>
+<div class="rep">可持续发展 <span class="arrow">→</span> <b>sustainable development</b>。例句：<span class="en">Green energy promotes sustainable development.</span> 绿色能源促进可持续发展。<p class="warn"><b>注意：</b>sustainable不是continuing；不写sustain development。</p></div>
+<div class="rep">共同富裕 <span class="arrow">→</span> <b>common prosperity</b>。例句：<span class="en">Common prosperity is a shared goal of society.</span> 共同富裕是全社会的共同目标。<p class="warn"><b>注意：</b>prosperity不可数；搭配achieve，不用make。</p></div>
+<div class="rep">文化自信 <span class="arrow">→</span> <b>cultural confidence</b>。例句：<span class="en">Traditional festivals strengthen cultural confidence.</span> 传统节日增强文化自信。<p class="warn"><b>注意：</b>confidence不可数，不加a。</p></div>
+<div class="rep">高质量发展 <span class="arrow">→</span> <b>high-quality development</b>。例句：<span class="en">Innovation drives high-quality development.</span> 创新驱动高质量发展。<p class="warn"><b>注意：</b>作定语时high-quality带连字符。</p></div>
+<div class="rep">数字经济 <span class="arrow">→</span> <b>digital economy</b>。例句：<span class="en">The digital economy creates new jobs.</span> 数字经济创造新就业。<p class="warn"><b>注意：</b>digital≠numerical；特指时加the。</p></div>
+<div class="rep">生态文明 <span class="arrow">→</span> <b>ecological civilization</b>。例句：<span class="en">Building an ecological civilization requires joint efforts.</span> 建设生态文明需要共同努力。<p class="warn"><b>注意：</b>固定译法；不译作ecological culture。</p></div>
+<div class="rep">以人为本 <span class="arrow">→</span> <b>people-centered</b>。例句：<span class="en">A people-centered approach puts people's needs first.</span> 以人为本的方法把人民需求放在首位。<p class="warn"><b>注意：</b>作定语带连字符；centered/centred全文统一。</p></div>
+<div class="rep">改革开放 <span class="arrow">→</span> <b>reform and opening up</b>。例句：<span class="en">Reform and opening up has transformed China.</span> 改革开放改变了中国。<p class="warn"><b>注意：</b>整体作名词短语，谓语常用单数has。</p></div>
+<div class="rep">起关键作用 <span class="arrow">→</span> <b>play a pivotal role in</b>。例句：<span class="en">Families play a pivotal role in children's growth.</span> 家庭在儿童成长中起关键作用。<p class="warn"><b>注意：</b>pivotal已含关键，不再叠very pivotal。</p></div>
+<div class="rep">引起、导致 <span class="arrow">→</span> <b>give rise to</b>。例句：<span class="en">Rapid urbanization has given rise to housing pressure.</span> 快速城市化引发了住房压力。<p class="warn"><b>注意：</b>多用于不良或复杂后果；中性因果可用lead to。</p></div>
+<div class="rep">归因于 <span class="arrow">→</span> <b>be attributed to</b>。例句：<span class="en">His success is attributed to persistence.</span> 他的成功归因于坚持。<p class="warn"><b>注意：</b>方向别反：结果is attributed to原因。</p></div>
+<div class="rep">考虑到 <span class="arrow">→</span> <b>take sth into account</b>。例句：<span class="en">Schools should take students' differences into account.</span> 学校应考虑学生差异。<p class="warn"><b>注意：</b>account不加the；被动be taken into account。</p></div>
+</section>
+
+<!-- 模块3 -->
+<section class="module" id="m3">
+<div class="mhead c3"><h2>模块3 句式模板升级</h2><p class="do"><b>这个区块做什么：</b>背骨架、换题目关键词；模板不能每篇硬套。</p></div>
+<h3>3.1 开头类</h3>
+<div class="tpl"><p class="en">In recent years, [主题] has become increasingly common among college students.</p><p>近年来，[主题]在大学生中越来越常见。适用：议论文社会现象开头。不适用：纯应用文、传统文化起源题。槽位：[主题]换题目关键词，如online learning。错误套用：整段照抄不换主题词。</p></div>
+<div class="tpl"><p class="en">The popularity of [主题] reflects a shift in how people [动词短语].</p><p>[主题]的流行反映了人们[做某事]方式的转变。适用：科技、短视频、消费方式变化。槽位：how people consume information / learn / communicate。语法说明：reflects后接名词短语a shift；in how people...中how引导宾语从句作介词in的宾语，不是“reflects后接完整句”。错误：reflects people change。</p></div>
+<h3>3.2 观点类</h3>
+<div class="tpl"><p class="en">From my perspective, [主题] is of great importance to study and life.</p><p>依我所见，[主题]对学习和生活都很重要。适用：观点段亮明立场。不适用：通知、纯说明文。错误：in my perspective（应为from my perspective / in my view）。</p></div>
+<div class="tpl"><p class="en">What really matters is not [A] but [B].</p><p>真正重要的不是[A]，而是[B]。适用：对比立场、纠偏。槽位：A/B须同词性，如speed / quality。错误：两边词性不一致。</p></div>
+<h3>3.3 原因类</h3>
+<div class="tpl"><p class="en">One major reason is that [原因从句].</p><p>一个主要原因是[原因]。适用：原因段首句。槽位：that后接完整从句。错误：is that后只写名词短语。</p></div>
+<div class="tpl"><p class="en">This is largely because [原因从句].</p><p>这很大程度上是因为[原因]。语法说明：because后接从句；because of后才接名词短语。错误：because the convenience（应为because it is convenient / because of its convenience）。</p></div>
+<div class="tpl"><p class="en">Moreover, it is widely believed that [主题] contributes to [名词/动名词].</p><p>此外，人们普遍认为[主题]有助于[好处]。错误：contributes to do（to是介词，应为contributes to doing/名词）。</p></div>
+<h3>3.4 对比类</h3>
+<div class="tpl"><p class="en">On the one hand, [好处]; on the other hand, [坏处].</p><p>一方面[好处]；另一方面[坏处]。适用：利弊分析。错误：只写一面，或两面不对称。</p></div>
+<div class="tpl"><p class="en">While [主题] brings convenience, it may also cause [问题].</p><p>虽然[主题]带来便利，但也可能导致[问题]。错误：While... , but...（while与but不同句）。</p></div>
+<h3>3.5 结尾类</h3>
+<div class="tpl"><p class="en">In conclusion, only by [动名词做法] can we [目标].</p><p>总之，只有通过[做法]，我们才能[目标]。不适用：应用文结尾。安全写法：倒装不确定时改正常语序 We can [目标] by [做法]. 错误：Only by working hard we can succeed。</p></div>
+<div class="tpl"><p class="en">To put it in a nutshell, [观点].</p><p>概括地说，[观点]。适用：总结段。错误：nutshell拼写错误，或后面只写短语。</p></div>
+<h3>3.6 翻译衔接类</h3>
+<div class="tpl"><p class="en">With the development of [主题], more and more people [变化].</p><p>随着[主题]的发展，越来越多的人[变化]。错误：With the development of technology is fast（with后不能直接跟完整句作主句）。</p></div>
+<div class="tpl"><p class="en">[事物] originated in [地点] and is still widely used today.</p><p>[事物]起源于[地点]，至今仍广为使用。适用：传统文化、技艺、节日。错误：originates in ancient China yesterday（时态矛盾）。</p></div>
+<h3>3.7 段落结构4型（每段几句、每句功能、字数分配）</h3>
+<p><b>现象解释型（3段，约140词）：</b>第1段2句写现象与观点（约35词）；第2段3—4句写原因与影响、含1个例子（约70词）；第3段2句写建议与结尾（约35词）。</p>
+<p><b>观点论证型（3—4段，约150词）：</b>第1段2句亮观点；第2、3段各3句写理由加例证；最后1段1—2句总结回扣题目。</p>
+<p><b>问题解决型（3段，约140词）：</b>第1段写问题；第2段写原因；第3段写措施与展望，措施须具体可执行。</p>
+<p><b>应用文型（3段，约130词）：</b>称呼与目的1—2句；正文建议或请求3—4句；礼貌收尾与署名1—2句。应用文不用议论文套句。</p>
+<p class="warn"><b>提醒：</b>每段用1个连接词即可；模板不能每篇硬套，必须换题目关键词并回应题目限定。</p>
+</section>
+
+<!-- 模块4 -->
+<section class="module" id="m4">
+<div class="mhead c4"><h2>模块4 逻辑连接词</h2><p class="do"><b>这个区块做什么：</b>每段选1个连接词，理清句间逻辑。</p></div>
+<h3>转折让步（<span class="star">★★★必背 however；★★了解 nonetheless/whereas</span>）</h3>
+<p>however 然而；nevertheless/nonetheless 尽管如此；whereas 而（对照）；while 虽然。例句：<span class="en">However, convenience does not mean dependence.</span> 然而，方便不等于依赖。提醒：however不与but连用；whereas表对照，while表让步。</p>
+<h3>因果（<span class="star">★★★必背 therefore；★★了解 hence</span>）</h3>
+<p>therefore 因此；hence 故、因此；as a result 结果；consequently 因此。例句：<span class="en">Therefore, we need clear rules.</span> 因此，我们需要明确的规则。提醒：because与so不同句；hence较正式，考场therefore更稳。</p>
+<h3>递进（<span class="star">★★★必背 moreover</span>）</h3>
+<p>moreover 此外；furthermore 而且；in addition 此外。例句：<span class="en">Moreover, exercise improves sleep.</span> 此外，运动能改善睡眠。提醒：每段1个递进词即可，不要堆叠。</p>
+<h3>对照（<span class="star">★★了解 by contrast</span>）</h3>
+<p>by contrast 相比之下；in contrast 与之对照；on the other hand 另一方面。例句：<span class="en">By contrast, books offer deeper knowledge.</span> 相比之下，书籍提供更深入的知识。提醒：although与but不同句；by contrast前后须有可对照内容。</p>
+<h3>总结（<span class="star">★★★必背 in conclusion</span>）</h3>
+<p>in conclusion 总之；all in all 总的来说；overall 总体上。例句：<span class="en">In conclusion, balance is the key.</span> 总之，平衡是关键。提醒：翻译题不硬加总结词，忠实原文逻辑。</p>
+</section>
+<!-- 模块5 -->
+<section class="module" id="m5">
+<div class="mhead c5"><h2>模块5 完整范文系统</h2><p class="do"><b>这个区块做什么：</b>整篇读、整篇背；逐句对照只用于理解，考场写整篇。</p></div>
+<p>说明：10篇均为120—180词完整范文，标注词数、逐句功能、可替换槽位与必背句。每篇结尾各不相同；应用文范文5不用议论文套句。范文4、6为二选一设计，考场只选与题目一致的一条线。</p>
+
+<h3>范文1 时间管理（原范文1补全）（125词）</h3>
+<p class="small">槽位说明：不作新生视角限定；若题目限定新生，可把首句主语换为freshmen。<span class="star">★★★必背句：第1句与最后1句。</span></p>
+<div class="essay"><p>Many college students feel busy all day, yet they finish little important work. From my perspective, the key is not working longer, but managing time with clear priorities.</p><p>Firstly, we should write down the three most important tasks each morning. This simple list helps us resist distractions and start with what truly matters. Secondly, we need to protect blocks of focused time for study. When phones are put away, even forty minutes can produce substantial progress. A weekly review also shows where our time actually goes. Once we see the waste, we can cut low-value activities without feeling guilty. Rest should be planned as well, because a tired mind works slowly.</p><p>In conclusion, managing priorities well turns a busy day into a productive one.</p></div>
+<div>
+<div class="sent"><span class="tag">引入</span><span class="en">Many college students feel busy all day, yet they finish little important work.</span> 许多大学生整天忙碌，却很少完成重要的工作。</div>
+<div class="sent"><span class="tag">观点</span><span class="en">From my perspective, the key is not working longer, but managing time with clear priorities.</span> 依我所见，关键不是工作更久，而是以清晰的优先级管理时间。</div>
+<div class="sent"><span class="tag">措施</span><span class="en">Firstly, we should write down the three most important tasks each morning.</span> 首先，我们应每天早上写下三项最重要的任务。</div>
+<div class="sent"><span class="tag">作用</span><span class="en">This simple list helps us resist distractions and start with what truly matters.</span> 这份简单的清单帮助我们抵制干扰，从真正重要的事情开始。</div>
+<div class="sent"><span class="tag">措施</span><span class="en">Secondly, we need to protect blocks of focused time for study.</span> 其次，我们需要为学习留出整段专注时间。</div>
+<div class="sent"><span class="tag">例证</span><span class="en">When phones are put away, even forty minutes can produce substantial progress.</span> 当手机被收起来时，即使四十分钟也能带来显著进步。</div>
+<div class="sent"><span class="tag">措施</span><span class="en">A weekly review also shows where our time actually goes.</span> 每周复盘也能让我们看清时间到底花在哪里。</div>
+<div class="sent"><span class="tag">作用</span><span class="en">Once we see the waste, we can cut low-value activities without feeling guilty.</span> 一旦看清浪费，我们就能减少低价值活动而不感到内疚。</div>
+<div class="sent"><span class="tag">补充</span><span class="en">Rest should be planned as well, because a tired mind works slowly.</span> 休息也应被规划，因为疲惫的大脑工作缓慢。</div>
+<div class="sent"><span class="tag">结尾</span><span class="en">In conclusion, managing priorities well turns a busy day into a productive one.</span> 总之，管理好优先级能把忙碌的一天变成高效的一天。</div>
+</div>
+
+<h3>范文2 短视频与信息碎片化（原范文7补全）（132词）</h3>
+<p class="small">槽位：short videos可换social media；fragmented information为核心词块。<span class="star">★★★必背句：第1句与最后1句。</span></p>
+<div class="essay"><p>The popularity of short videos reflects a shift in how people consume information. In my view, they are entertaining, but they should not replace deep reading.</p><p>On the one hand, short videos provide quick knowledge and relaxation after class. On the other hand, fragmented information shortens our attention span and makes long articles feel boring. For example, after scrolling for an hour, many students find it hard to concentrate on textbooks. The problem is not the videos themselves, but the habit of endless scrolling. Algorithms keep offering new clips, so stopping requires a clear decision. Choosing one longer video or article each day trains patience again.</p><p>Therefore, we should set time limits and keep a daily reading habit. Only by balancing entertainment with deep thinking can we truly benefit from new media.</p></div>
+<div>
+<div class="sent"><span class="tag">引入</span><span class="en">The popularity of short videos reflects a shift in how people consume information.</span> 短视频的流行反映了人们获取信息方式的转变。</div>
+<div class="sent"><span class="tag">观点</span><span class="en">In my view, they are entertaining, but they should not replace deep reading.</span> 在我看来，短视频有娱乐性，但不应取代深度阅读。</div>
+<div class="sent"><span class="tag">好处</span><span class="en">On the one hand, short videos provide quick knowledge and relaxation after class.</span> 一方面，短视频在课后提供快速知识和放松。</div>
+<div class="sent"><span class="tag">坏处</span><span class="en">On the other hand, fragmented information shortens our attention span and makes long articles feel boring.</span> 另一方面，碎片化信息缩短我们的注意力时长，让长文章显得无聊。</div>
+<div class="sent"><span class="tag">例证</span><span class="en">For example, after scrolling for an hour, many students find it hard to concentrate on textbooks.</span> 例如，刷一小时后，许多学生发现很难专注于课本。</div>
+<div class="sent"><span class="tag">分析</span><span class="en">The problem is not the videos themselves, but the habit of endless scrolling.</span> 问题不在于视频本身，而在于无休止刷屏的习惯。</div>
+<div class="sent"><span class="tag">原因</span><span class="en">Algorithms keep offering new clips, so stopping requires a clear decision.</span> 算法不断推送新片段，因此停下来需要明确的决定。</div>
+<div class="sent"><span class="tag">建议</span><span class="en">Choosing one longer video or article each day trains patience again.</span> 每天选择一个较长的视频或一篇文章，能重新训练耐心。</div>
+<div class="sent"><span class="tag">建议</span><span class="en">Therefore, we should set time limits and keep a daily reading habit.</span> 因此，我们应设定时间限制，并保持每日阅读习惯。</div>
+<div class="sent"><span class="tag">结尾</span><span class="en">Only by balancing entertainment with deep thinking can we truly benefit from new media.</span> 只有平衡娱乐与深度思考，我们才能真正从新媒体中受益。</div>
+</div>
+
+<h3>范文3 AI与独立思考（122词）</h3>
+<p class="small">槽位：AI tools可换chatbots；independent thinking不可替换为free thinking。<span class="star">★★★必背句：第2句与最后1句。</span></p>
+<div class="essay"><p>With the rapid development of technology, AI tools have become part of daily life. I firmly believe that students should think independently instead of relying entirely on AI.</p><p>Used properly, AI can explain difficult ideas and save time in searching for information. However, if we copy answers without checking, we lose the chance to learn from mistakes. Academic integrity also requires us to present our own work honestly. Teachers can also guide students to cite sources and explain their own reasoning. In this way, technology becomes a partner in learning rather than a shortcut. The habit of checking facts will serve us well in future work.</p><p>What really matters is not how fast AI answers, but whether we understand the answer ourselves.</p></div>
+<div>
+<div class="sent"><span class="tag">引入</span><span class="en">With the rapid development of technology, AI tools have become part of daily life.</span> 随着科技快速发展，AI工具已成为日常生活的一部分。</div>
+<div class="sent"><span class="tag">观点</span><span class="en">I firmly believe that students should think independently instead of relying entirely on AI.</span> 我坚信学生应独立思考，而不是完全依赖AI。</div>
+<div class="sent"><span class="tag">好处</span><span class="en">Used properly, AI can explain difficult ideas and save time in searching for information.</span> 使用得当，AI能解释难题，并节省查找信息的时间。</div>
+<div class="sent"><span class="tag">转折</span><span class="en">However, if we copy answers without checking, we lose the chance to learn from mistakes.</span> 然而，如果我们不加检查地复制答案，就会失去从错误中学习的机会。</div>
+<div class="sent"><span class="tag">论证</span><span class="en">Academic integrity also requires us to present our own work honestly.</span> 学术诚信也要求我们诚实地呈现自己的成果。</div>
+<div class="sent"><span class="tag">措施</span><span class="en">Teachers can also guide students to cite sources and explain their own reasoning.</span> 老师也能引导学生注明来源并解释自己的推理。</div>
+<div class="sent"><span class="tag">作用</span><span class="en">In this way, technology becomes a partner in learning rather than a shortcut.</span> 这样，技术成为学习的伙伴，而不是捷径。</div>
+<div class="sent"><span class="tag">补充</span><span class="en">The habit of checking facts will serve us well in future work.</span> 核查事实的习惯将在未来工作中让我们受益。</div>
+<div class="sent"><span class="tag">结尾</span><span class="en">What really matters is not how fast AI answers, but whether we understand the answer ourselves.</span> 真正重要的不是AI回答多快，而是我们自己是否理解答案。</div>
+</div>
+
+<h3>范文4 课堂收手机（理性消费为可替换段，二选一）（123词）</h3>
+<p class="small">二选一说明：主线是课堂收手机。若题目只考理性消费，删去手机段，换用文后可替换段，不要两条线硬拼。<span class="star">★★★必背句：第1句与最后1句。</span></p>
+<div class="essay"><p>Putting away phones in class is a simple rule with a clear purpose. From my perspective, it protects attention, which is essential for learning.</p><p>Firstly, notifications break our train of thought again and again. Even a short glance at a screen can make us miss the teacher's key point. Secondly, a phone-free classroom encourages real discussion among students. We listen better, ask more questions, and remember more after class. Clear rules also reduce unfairness, because everyone follows the same standard. Of course, phones can be used when the teacher asks us to search for information. The point is to use technology on purpose, not by habit.</p><p>In conclusion, self-discipline in class today will become a lasting advantage in study and work.</p></div>
+<div>
+<div class="sent"><span class="tag">引入</span><span class="en">Putting away phones in class is a simple rule with a clear purpose.</span> 课堂上收起手机是一条目的明确的简单规则。</div>
+<div class="sent"><span class="tag">观点</span><span class="en">From my perspective, it protects attention, which is essential for learning.</span> 依我所见，它保护注意力，而注意力对学习必不可少。</div>
+<div class="sent"><span class="tag">原因</span><span class="en">Firstly, notifications break our train of thought again and again.</span> 首先，通知会一次次打断我们的思路。</div>
+<div class="sent"><span class="tag">例证</span><span class="en">Even a short glance at a screen can make us miss the teacher's key point.</span> 即使短暂瞥一眼屏幕，也可能让我们错过老师的要点。</div>
+<div class="sent"><span class="tag">原因</span><span class="en">Secondly, a phone-free classroom encourages real discussion among students.</span> 其次，无手机课堂鼓励学生之间真正的讨论。</div>
+<div class="sent"><span class="tag">作用</span><span class="en">We listen better, ask more questions, and remember more after class.</span> 我们听得更认真，提问更多，课后记得也更牢。</div>
+<div class="sent"><span class="tag">原因</span><span class="en">Clear rules also reduce unfairness, because everyone follows the same standard.</span> 明确的规则也减少不公平，因为每个人遵循同一标准。</div>
+<div class="sent"><span class="tag">让步</span><span class="en">Of course, phones can be used when the teacher asks us to search for information.</span> 当然，当老师让我们查找信息时，可以使用手机。</div>
+<div class="sent"><span class="tag">分析</span><span class="en">The point is to use technology on purpose, not by habit.</span> 关键是有目的地使用技术，而不是出于习惯。</div>
+<div class="sent"><span class="tag">结尾</span><span class="en">In conclusion, self-discipline in class today will become a lasting advantage in study and work.</span> 总之，今天课堂上的自律将成为学习和工作中持久的优势。</div>
+</div>
+<h4>可替换段：理性消费（题目只考理性消费时用此段替换手机段）</h4>
+<p><span class="en">Rational consumption means planning daily spending instead of buying on impulse.</span> 理性消费意味着规划日常开支，而不是冲动购物。<span class="en">A monthly budget helps students save for books, travel and emergencies.</span> 月预算帮助学生为书籍、旅行和应急情况存钱。<span class="en">In conclusion, spending wisely is a basic skill for independent life.</span> 总之，明智消费是独立生活的基本技能。</p>
+
+<h3>范文5 绿色出行建议信（原范文4补全，应用文）（122词）</h3>
+<p class="small">应用文格式：称呼—目的—建议—礼貌收尾—署名。不用议论文套句。<span class="star">★★★必背句：首句与收尾句。</span></p>
+<div class="essay"><p>Dear Sir or Madam, I am writing to offer suggestions on promoting green travel on campus.</p><p>At present, many students drive short distances, and there are not enough parking spaces near teaching buildings. I suggest adding more shared bicycles and improving bus stops around the campus. A monthly green travel day could also encourage students to walk or cycle. These measures would cut carbon emissions and make the campus quieter and safer. Clear signs and safe paths would make cycling more attractive to beginners. Student volunteers could also help maintain the bicycles and report damage. With joint efforts, green travel can become a natural campus habit.</p><p>I would appreciate it if you could take these suggestions into account. Yours sincerely, Li Ming</p></div>
+<div>
+<div class="sent"><span class="tag">称呼</span><span class="en">Dear Sir or Madam,</span> 尊敬的先生/女士：</div>
+<div class="sent"><span class="tag">目的</span><span class="en">I am writing to offer suggestions on promoting green travel on campus.</span> 我写信是为了就推广校园绿色出行提出建议。</div>
+<div class="sent"><span class="tag">问题</span><span class="en">At present, many students drive short distances, and there are not enough parking spaces near teaching buildings.</span> 目前，许多学生短距离开车，教学楼附近停车位不足。</div>
+<div class="sent"><span class="tag">建议</span><span class="en">I suggest adding more shared bicycles and improving bus stops around the campus.</span> 我建议增加共享单车，并改善校园周边的公交站。</div>
+<div class="sent"><span class="tag">建议</span><span class="en">A monthly green travel day could also encourage students to walk or cycle.</span> 每月一个绿色出行日也能鼓励学生步行或骑行。</div>
+<div class="sent"><span class="tag">作用</span><span class="en">These measures would cut carbon emissions and make the campus quieter and safer.</span> 这些措施将减少碳排放，让校园更安静、更安全。</div>
+<div class="sent"><span class="tag">建议</span><span class="en">Clear signs and safe paths would make cycling more attractive to beginners.</span> 清晰的标识和安全的道路会让骑行对新手更有吸引力。</div>
+<div class="sent"><span class="tag">建议</span><span class="en">Student volunteers could also help maintain the bicycles and report damage.</span> 学生志愿者也能帮助维护单车并报告损坏。</div>
+<div class="sent"><span class="tag">展望</span><span class="en">With joint efforts, green travel can become a natural campus habit.</span> 通过共同努力，绿色出行能成为自然的校园习惯。</div>
+<div class="sent"><span class="tag">收尾</span><span class="en">I would appreciate it if you could take these suggestions into account.</span> 如果您能考虑这些建议，我将不胜感激。</div>
+<div class="sent"><span class="tag">署名</span><span class="en">Yours sincerely, Li Ming</span> 此致，敬礼！李明</div>
+</div>
+
+<h3>范文6 工匠精神（课外阅读为可替换段，二选一）（124词）</h3>
+<p class="small">二选一说明：主线是工匠精神。若题目考课外阅读，换用文后可替换段，不要与工匠并列硬拼。<span class="star">★★★必背句：第1句与最后1句。</span></p>
+<div class="essay"><p>Craftsmanship means doing ordinary work with patience, precision and pride. In my view, it deserves respect in every profession, not only in traditional crafts.</p><p>A craftsman checks every detail, even when nobody is watching. Such persistence turns skills into reliable quality and wins long-term trust. For students, the same spirit applies to experiments, writing and coding. Modern factories and laboratories need this spirit as much as old workshops did. It also reminds us to respect workers whose names we may never know. Quality built slowly is often quality that lasts. Patience, in this sense, is a form of professional respect.</p><p>To put it in a nutshell, dignity lies not in the title of a job, but in the care we put into it.</p></div>
+<div>
+<div class="sent"><span class="tag">引入</span><span class="en">Craftsmanship means doing ordinary work with patience, precision and pride.</span> 工匠精神意味着以耐心、精确和自豪感做好平凡的工作。</div>
+<div class="sent"><span class="tag">观点</span><span class="en">In my view, it deserves respect in every profession, not only in traditional crafts.</span> 在我看来，它在每个职业中都值得尊重，而不仅限于传统手艺。</div>
+<div class="sent"><span class="tag">例证</span><span class="en">A craftsman checks every detail, even when nobody is watching.</span> 工匠检查每一个细节，即使无人注视。</div>
+<div class="sent"><span class="tag">作用</span><span class="en">Such persistence turns skills into reliable quality and wins long-term trust.</span> 这种坚持把技能转化为可靠的质量，并赢得长久信任。</div>
+<div class="sent"><span class="tag">联系实际</span><span class="en">For students, the same spirit applies to experiments, writing and coding.</span> 对学生而言，同样的精神适用于实验、写作和编程。</div>
+<div class="sent"><span class="tag">论证</span><span class="en">Modern factories and laboratories need this spirit as much as old workshops did.</span> 现代工厂和实验室与旧作坊一样需要这种精神。</div>
+<div class="sent"><span class="tag">补充</span><span class="en">It also reminds us to respect workers whose names we may never know.</span> 它也提醒我们尊重那些我们可能永远不知道名字的劳动者。</div>
+<div class="sent"><span class="tag">分析</span><span class="en">Quality built slowly is often quality that lasts.</span> 慢慢打造的质量往往是持久的质量。</div>
+<div class="sent"><span class="tag">补充</span><span class="en">Patience, in this sense, is a form of professional respect.</span> 从这个意义上说，耐心是一种职业尊重。</div>
+<div class="sent"><span class="tag">结尾</span><span class="en">To put it in a nutshell, dignity lies not in the title of a job, but in the care we put into it.</span> 概括地说，尊严不在于工作的头衔，而在于我们投入其中的用心。</div>
+</div>
+<h4>可替换段：课外阅读（题目只考课外阅读时用此段替换工匠段）</h4>
+<p><span class="en">Extracurricular reading opens a window beyond textbooks.</span> 课外阅读打开一扇超越课本的窗口。<span class="en">It broadens our horizons, improves writing and offers quiet time for reflection.</span> 它开阔眼界、提升写作，并提供安静反思的时间。<span class="en">In conclusion, a reading habit benefits us for a lifetime.</span> 总之，阅读习惯让我们受益终身。</p>
+
+<h3>范文7 健康身心（125词）</h3>
+<p class="small">槽位：exercise/sleep/support三要素结尾回扣。<span class="star">★★★必背句：第2句与最后1句。</span></p>
+<div class="essay"><p>Health is often ignored until stress and tiredness begin to affect our study. From my perspective, physical and mental well-being should be treated as a daily priority.</p><p>Regular exercise improves energy and helps us sleep better at night. A regular routine, in turn, makes it easier to concentrate in class. When pressure becomes too heavy, seeking support from friends or teachers is a wise choice, not a weakness. A balanced diet and less late-night screen time also protect our mood. Friends who exercise together are more likely to keep the habit. Health, therefore, is built by daily choices rather than sudden efforts.</p><p>In conclusion, only by exercising regularly, sleeping well and seeking support when needed can we stay healthy in body and mind.</p></div>
+<div>
+<div class="sent"><span class="tag">引入</span><span class="en">Health is often ignored until stress and tiredness begin to affect our study.</span> 健康常被忽视，直到压力和疲倦开始影响学习。</div>
+<div class="sent"><span class="tag">观点</span><span class="en">From my perspective, physical and mental well-being should be treated as a daily priority.</span> 依我所见，身心良好应被视为日常优先事项。</div>
+<div class="sent"><span class="tag">论证</span><span class="en">Regular exercise improves energy and helps us sleep better at night.</span> 规律锻炼提升精力，帮助我们夜间睡得更好。</div>
+<div class="sent"><span class="tag">作用</span><span class="en">A regular routine, in turn, makes it easier to concentrate in class.</span> 规律的作息反过来让我们更容易在课堂上集中注意力。</div>
+<div class="sent"><span class="tag">论证</span><span class="en">When pressure becomes too heavy, seeking support from friends or teachers is a wise choice, not a weakness.</span> 当压力过重时，向朋友或老师寻求支持是明智的选择，而不是软弱。</div>
+<div class="sent"><span class="tag">措施</span><span class="en">A balanced diet and less late-night screen time also protect our mood.</span> 均衡饮食和减少深夜屏幕时间也能保护我们的情绪。</div>
+<div class="sent"><span class="tag">例证</span><span class="en">Friends who exercise together are more likely to keep the habit.</span> 一起锻炼的朋友更可能坚持这一习惯。</div>
+<div class="sent"><span class="tag">分析</span><span class="en">Health, therefore, is built by daily choices rather than sudden efforts.</span> 因此，健康由日常选择建成，而不是靠突然的努力。</div>
+<div class="sent"><span class="tag">结尾</span><span class="en">In conclusion, only by exercising regularly, sleeping well and seeking support when needed can we stay healthy in body and mind.</span> 总之，只有规律锻炼、睡好觉，并在需要时寻求支持，我们才能保持身心健康。</div>
+</div>
+
+<h3>范文8 志愿服务与社会责任（126词）</h3>
+<p class="small">槽位：volunteer service可换community service。<span class="star">★★★必背句：第1句与最后1句。</span></p>
+<div class="essay"><p>Volunteer service is more than free help; it is a way to connect with society. I believe every college student should try it at least once.</p><p>By teaching children, cleaning parks or guiding visitors, we learn to communicate with different people. These experiences also build a sense of responsibility that textbooks cannot teach. Moreover, small acts of kindness make the community warmer for everyone. Volunteering also helps us understand real social problems instead of imagining them. Employers value this experience because it shows reliability and teamwork. Even two hours a month can make a visible difference. It reminds us that society is built by ordinary people helping each other.</p><p>All in all, giving time to others is also a gift we give to our own growth.</p></div>
+<div>
+<div class="sent"><span class="tag">引入</span><span class="en">Volunteer service is more than free help; it is a way to connect with society.</span> 志愿服务不只是免费帮助；它是与社会连接的一种方式。</div>
+<div class="sent"><span class="tag">观点</span><span class="en">I believe every college student should try it at least once.</span> 我认为每个大学生都应至少尝试一次。</div>
+<div class="sent"><span class="tag">例证</span><span class="en">By teaching children, cleaning parks or guiding visitors, we learn to communicate with different people.</span> 通过教孩子、清理公园或引导访客，我们学会与不同的人沟通。</div>
+<div class="sent"><span class="tag">作用</span><span class="en">These experiences also build a sense of responsibility that textbooks cannot teach.</span> 这些经历也培养了课本无法教授的责任感。</div>
+<div class="sent"><span class="tag">递进</span><span class="en">Moreover, small acts of kindness make the community warmer for everyone.</span> 此外，小小的善举让社区对每个人都更温暖。</div>
+<div class="sent"><span class="tag">作用</span><span class="en">Volunteering also helps us understand real social problems instead of imagining them.</span> 志愿服务也帮助我们理解真实的社会问题，而不是凭空想象。</div>
+<div class="sent"><span class="tag">补充</span><span class="en">Employers value this experience because it shows reliability and teamwork.</span> 雇主重视这种经历，因为它显示可靠性和团队合作。</div>
+<div class="sent"><span class="tag">例证</span><span class="en">Even two hours a month can make a visible difference.</span> 即使每月两小时也能带来可见的改变。</div>
+<div class="sent"><span class="tag">补充</span><span class="en">It reminds us that society is built by ordinary people helping each other.</span> 它提醒我们，社会由普通人互助建成。</div>
+<div class="sent"><span class="tag">结尾</span><span class="en">All in all, giving time to others is also a gift we give to our own growth.</span> 总的来说，把时间给予他人，也是给我们自身成长的一份礼物。</div>
+</div>
+
+<h3>范文9 职业实践与实习（126词）</h3>
+<p class="small">例子为实习经历，直接证明实习价值。<span class="star">★★★必背句：第2句与最后1句。</span></p>
+<div class="essay"><p>Many students know theories well, but feel nervous when they face real work. From my perspective, an internship is the best bridge between campus and career.</p><p>During my internship at a local company, I learned to write emails, join meetings and finish tasks on time. My mentor also taught me how to accept feedback and improve step by step. Such experience cannot be gained from textbooks alone. It also helps us discover which jobs truly suit our interests and strengths. If the experience is disappointing, that lesson is valuable too. Preparation before graduation is always better than regret after it. A short internship, taken seriously, can change our whole career plan.</p><p>Therefore, students should seek practice early and treat every internship as a chance to grow.</p></div>
+<div>
+<div class="sent"><span class="tag">引入</span><span class="en">Many students know theories well, but feel nervous when they face real work.</span> 许多学生理论学得很好，但面对真实工作时感到紧张。</div>
+<div class="sent"><span class="tag">观点</span><span class="en">From my perspective, an internship is the best bridge between campus and career.</span> 依我所见，实习是校园与职业之间最好的桥梁。</div>
+<div class="sent"><span class="tag">例证</span><span class="en">During my internship at a local company, I learned to write emails, join meetings and finish tasks on time.</span> 在一家本地公司实习期间，我学会了写邮件、参加会议并按时完成任务。</div>
+<div class="sent"><span class="tag">例证</span><span class="en">My mentor also taught me how to accept feedback and improve step by step.</span> 我的导师还教我如何接受反馈并一步步改进。</div>
+<div class="sent"><span class="tag">论证</span><span class="en">Such experience cannot be gained from textbooks alone.</span> 这种经验无法仅从课本中获得。</div>
+<div class="sent"><span class="tag">作用</span><span class="en">It also helps us discover which jobs truly suit our interests and strengths.</span> 它也帮助我们发现哪些工作真正适合我们的兴趣和优势。</div>
+<div class="sent"><span class="tag">让步</span><span class="en">If the experience is disappointing, that lesson is valuable too.</span> 如果经历令人失望，那个教训同样宝贵。</div>
+<div class="sent"><span class="tag">分析</span><span class="en">Preparation before graduation is always better than regret after it.</span> 毕业前的准备永远好于毕业后的后悔。</div>
+<div class="sent"><span class="tag">补充</span><span class="en">A short internship, taken seriously, can change our whole career plan.</span> 一段认真对待的短期实习，能改变我们整个职业规划。</div>
+<div class="sent"><span class="tag">结尾</span><span class="en">Therefore, students should seek practice early and treat every internship as a chance to grow.</span> 因此，学生应尽早寻求实践，把每次实习都当作成长的机会。</div>
+</div>
+
+<h3>范文10 文化交流与讲好中国故事（123词）</h3>
+<p class="small">槽位：traditional festivals / short dramas / food均可作例子。<span class="star">★★★必背句：第1句与最后1句。</span></p>
+<div class="essay"><p>Cultural exchange helps people from different countries understand each other beyond stereotypes. In my view, telling China's stories well requires both confidence and openness.</p><p>Traditional festivals, food and short dramas can show foreign audiences a vivid and modern China. At the same time, listening to other cultures makes our own perspective broader. Real exchange is a two-way street, built on respect and curiosity. Online platforms now allow young creators to share these stories with the world. Honest and vivid stories travel farther than slogans. Every student can play a small part in this exchange. Such bridges are built one honest conversation at a time.</p><p>In conclusion, with cultural confidence and an open mind, we can build bridges between China and the world.</p></div>
+<div>
+<div class="sent"><span class="tag">引入</span><span class="en">Cultural exchange helps people from different countries understand each other beyond stereotypes.</span> 文化交流帮助不同国家的人超越刻板印象相互理解。</div>
+<div class="sent"><span class="tag">观点</span><span class="en">In my view, telling China's stories well requires both confidence and openness.</span> 在我看来，讲好中国故事既需要自信，也需要开放。</div>
+<div class="sent"><span class="tag">例证</span><span class="en">Traditional festivals, food and short dramas can show foreign audiences a vivid and modern China.</span> 传统节日、美食和短剧能向外国观众展示生动而现代的中国。</div>
+<div class="sent"><span class="tag">论证</span><span class="en">At the same time, listening to other cultures makes our own perspective broader.</span> 同时，倾听其他文化让我们的视野更宽广。</div>
+<div class="sent"><span class="tag">论证</span><span class="en">Real exchange is a two-way street, built on respect and curiosity.</span> 真正的交流是双向的，建立在尊重和好奇之上。</div>
+<div class="sent"><span class="tag">例证</span><span class="en">Online platforms now allow young creators to share these stories with the world.</span> 线上平台现在让年轻创作者能与世界分享这些故事。</div>
+<div class="sent"><span class="tag">分析</span><span class="en">Honest and vivid stories travel farther than slogans.</span> 诚实而生动的故事比口号传播得更远。</div>
+<div class="sent"><span class="tag">补充</span><span class="en">Every student can play a small part in this exchange.</span> 每个学生都能在这场交流中发挥小小的作用。</div>
+<div class="sent"><span class="tag">补充</span><span class="en">Such bridges are built one honest conversation at a time.</span> 这样的桥梁由一次次真诚对话建成。</div>
+<div class="sent"><span class="tag">结尾</span><span class="en">In conclusion, with cultural confidence and an open mind, we can build bridges between China and the world.</span> 总之，凭借文化自信和开放心态，我们能在中国与世界之间架起桥梁。</div>
+</div>
+</section>
+
+<!-- 模块6 -->
+<section class="module" id="m6">
+<div class="mhead c6"><h2>模块6 翻译段落系统</h2><p class="do"><b>这个区块做什么：</b>先整段译、再看参考译文；主干正确优先。</p></div>
+<div class="method"><b>翻译五步法：</b>断句 → 找主干 → 找修饰 → 调语序 → 写单词。主干正确优先：先保证主谓宾完整，再补修饰。专项提醒：无主句补主语（如It is believed that...）；被动看逻辑（原文无“被”也可能用被动）；四字词意译不硬译；文化词用固定译法；专有名词大写（如the Spring Festival）；不漏主语；注意时态、单复数、冠词（a healthy diet）。</div>
+
+<h3>翻译段1 家宴团聚</h3>
+<p><b>中文原文（107字）：</b>家宴是中国家庭团聚的重要方式。逢年过节，一家人围坐在一起，分享美食，交流感情。家宴不仅象征幸福与团圆，也体现了中国人重视家庭的传统。近年来，虽然生活节奏加快，但许多人仍会抽时间回家吃一顿家宴，因为这份温暖难以替代。</p>
+<p><b>参考译文：</b><span class="en">A family feast is an important way for Chinese families to get together. During festivals, family members sit together, share food and exchange feelings. It not only symbolizes happiness and reunion, but also reflects the Chinese tradition of valuing family. In recent years, although life has become faster, many people still make time to return home for a family dinner, because this warmth is hard to replace.</span></p>
+<p><b>采分点：</b>family feast、get together、symbolize、not only...but also、although让步。<br><b>可接受变体：</b>family dinner（家宴）；reunion dinner仅指年夜饭。<br><b>常见错误：</b>family banquet过正式；漏主语；although与but同句。</p>
+
+<h3>翻译段2 中国短剧出海</h3>
+<p><b>中文原文（93字）：</b>近年来，中国短剧在海外越来越受欢迎。短剧节奏快、故事生动，吸引了大量年轻观众。通过线上平台，许多外国观众了解了中国文化和现代生活。专家认为，短剧出海不仅创造了经济价值，也增强了文化自信。</p>
+<p><b>参考译文：</b><span class="en">In recent years, Chinese short dramas have become increasingly popular overseas. With a fast pace and vivid stories, they attract a large number of young viewers. Through online platforms, many foreign viewers learn about Chinese culture and modern life. Experts believe that short dramas going global not only create economic value but also strengthen cultural confidence.</span></p>
+<p><b>采分点：</b>increasingly popular、attract viewers、online platforms、cultural confidence。<br><b>可接受变体：</b>micro-dramas（微短剧）；going global（出海）。<br><b>常见错误：</b>more and more popular堆砌；overseas误作形容词修饰viewers。</p>
+
+<h3>翻译段3 国潮与非遗</h3>
+<p><b>中文原文（83字）：</b>国潮的兴起反映了年轻人文化自信的增强。越来越多本土品牌把传统元素融入现代设计，受到消费者欢迎。与此同时，数字技术帮助非物质文化遗产走进大众生活，使古老技艺焕发新活力。</p>
+<p><b>参考译文：</b><span class="en">The rise of China-chic reflects the growing cultural confidence of young people. More and more domestic brands integrate traditional elements into modern design and are welcomed by consumers. Meanwhile, digital technology helps intangible cultural heritage enter daily life, giving ancient skills new vitality.</span></p>
+<p><b>采分点：</b>the rise of、reflect、integrate...into、intangible cultural heritage。<br><b>可接受变体：</b>China chic；local brands（本土品牌）。<br><b>常见错误：</b>non-material heritage不规范；漏掉被动are welcomed。</p>
+
+<h3>翻译段4 中医养生与低碳</h3>
+<p><b>中文原文（78字）：</b>中医有着数千年的历史，强调养生和预防疾病。许多人通过规律作息、合理饮食保持健康。与此同时，低碳生活也越来越流行，选择公共交通、节约能源成为许多人的日常选择。</p>
+<p><b>参考译文：</b><span class="en">Traditional Chinese medicine has a history of thousands of years and emphasizes health preservation and disease prevention. Many people stay healthy through regular routines and a balanced diet. Meanwhile, a low-carbon lifestyle is increasingly popular, and choosing public transport and saving energy have become daily choices for many people.</span></p>
+<p><b>采分点：</b>traditional Chinese medicine、health preservation、balanced diet、low-carbon lifestyle。<br><b>可接受变体：</b>a healthy diet（健康饮食，须加a）。<br><b>常见错误：</b>把中医译成Chinese doctor；diet前漏冠词。</p>
+
+<h3>翻译段5 智慧养老与乡村振兴</h3>
+<p><b>中文原文（79字）：</b>随着人口老龄化，智慧养老受到高度重视。智能设备帮助老年人安全独立地生活，社区服务也更加方便。在农村，乡村振兴提高了农民收入，改善了生活水平，促进了可持续发展。</p>
+<p><b>参考译文：</b><span class="en">With population aging, smart elderly care has received great attention. Smart devices help older people live safely and independently, and community services have become more convenient. In rural areas, rural revitalization has improved farmers' incomes, raised living standards and promoted sustainable development.</span></p>
+<p><b>采分点：</b>population aging、smart elderly care、rural revitalization、sustainable development。<br><b>可接受变体：</b>attach great importance to smart elderly care（高度重视智慧养老）。<br><b>常见错误：</b>old people care不规范；revitalization拼写错误。</p>
+
+<h3>原8句保留（箭头同行）</h3>
+<div class="rep">家宴象征幸福团圆 <span class="arrow">→</span> <span class="en">A family feast symbolizes happiness and reunion.</span></div>
+<div class="rep">短剧海外受欢迎 <span class="arrow">→</span> <span class="en">Chinese short dramas have become increasingly popular overseas.</span></div>
+<div class="rep">非遗保护传承 <span class="arrow">→</span> <span class="en">Intangible cultural heritage needs to be preserved and passed down.</span></div>
+<div class="rep">中医养生预防 <span class="arrow">→</span> <span class="en">Traditional Chinese medicine emphasizes health preservation and disease prevention.</span></div>
+<div class="rep">国潮文化自信 <span class="arrow">→</span> <span class="en">The rise of China-chic reflects growing cultural confidence.</span></div>
+<div class="rep">低碳有利于环境 <span class="arrow">→</span> <span class="en">A low-carbon lifestyle is beneficial to the environment and health.</span></div>
+<div class="rep">农历起源至今使用 <span class="arrow">→</span> <span class="en">The lunar calendar originated in China and is still widely used today.</span></div>
+<div class="rep">政府高度重视健康饮食 <span class="arrow">→</span> <span class="en">The government attaches great importance to a healthy diet.</span></div>
+</section>
+
+<!-- 模块7 -->
+<section class="module" id="m7">
+<div class="mhead c7"><h2>模块7 语法急救与易错清单</h2><p class="do"><b>这个区块做什么：</b>考前逐条检查，写对优先于写好。</p></div>
+<p><b>总原则：写对优先于写好；生僻词拼错不如常用词写对。</b>以下每条为错误例 → 正确例 → 一句话提醒。</p>
+<div class="rep">主谓一致：错误 <span class="en">students uses</span> <span class="arrow">→</span> 正确 <span class="en">students use</span>。提醒：复数主语动词用原形。</div>
+<div class="rep">people：错误 <span class="en">people is</span> <span class="arrow">→</span> 正确 <span class="en">people are</span>。提醒：people是复数。</div>
+<div class="rep">时态：错误 <span class="en">originates in ancient China yesterday</span> <span class="arrow">→</span> 正确 <span class="en">originated in ancient China</span>。提醒：历史起源用过去时。</div>
+<div class="rep">单复数：错误 <span class="en">many student</span> <span class="arrow">→</span> 正确 <span class="en">many students</span>。提醒：many后接复数。</div>
+<div class="rep">冠词：错误 <span class="en">play vital role</span> <span class="arrow">→</span> 正确 <span class="en">play a vital role</span>。提醒：a不能漏；a healthy diet同理。</div>
+<div class="rep">不可数：错误 <span class="en">informations / progresses / knowledges</span> <span class="arrow">→</span> 正确 <span class="en">information / progress / knowledge</span>。提醒：不可数名词不加s。</div>
+<div class="rep">介词：错误 <span class="en">beneficial for health</span> <span class="arrow">→</span> 正确 <span class="en">beneficial to health</span>。提醒：beneficial to固定搭配。</div>
+<div class="rep">介词：错误 <span class="en">attach importance in education</span> <span class="arrow">→</span> 正确 <span class="en">attach importance to education</span>。提醒：to是介词，后接名词/动名词。</div>
+<div class="rep">介词：错误 <span class="en">participate activities</span> <span class="arrow">→</span> 正确 <span class="en">participate in activities</span>。提醒：in不能省。</div>
+<div class="rep">连词：错误 <span class="en">Although..., but...</span> <span class="arrow">→</span> 正确 <span class="en">Although..., ...</span>。提醒：although与but不同句。</div>
+<div class="rep">连词：错误 <span class="en">Because..., so...</span> <span class="arrow">→</span> 正确 <span class="en">Because..., ...</span>。提醒：because与so不同句。</div>
+<div class="rep">倒装：错误 <span class="en">Only by working hard we can succeed</span> <span class="arrow">→</span> 正确 <span class="en">Only by working hard can we succeed</span>。提醒：only by开头须倒装；不确定改正常语序。</div>
+<div class="rep">主语：错误 <span class="en">Is believed that...</span> <span class="arrow">→</span> 正确 <span class="en">It is believed that...</span>。提醒：翻译不漏主语，无主句补it。</div>
+<div class="rep">专有名词：错误 <span class="en">spring festival</span> <span class="arrow">→</span> 正确 <span class="en">the Spring Festival</span>。提醒：专有名词大写，节日加the。</div>
+<div class="rep">字数：错误 80词无分段 <span class="arrow">→</span> 正确 120—180词三段。提醒：字数与分段检查。</div>
+<div class="rep">答题卡：错误 翻译写作文区、忘贴条形码 <span class="arrow">→</span> 正确 核对区域、贴条形码。提醒：答题卡不错位，条形码必贴。</div>
+<div class="rep">应用文格式：错误 无称呼无署名 <span class="arrow">→</span> 正确 称呼—正文—收尾—署名。提醒：应用文格式完整。</div>
+</section>
+
+<!-- 模块8 -->
+<section class="module" id="m8">
+<div class="mhead c8"><h2>模块8 练习闭环与评分</h2><p class="do"><b>这个区块做什么：</b>写完按表自查，错题入本，间隔复习。</p></div>
+<h3>作文评分表（自查打分）</h3>
+<table><thead><tr><th>项目</th><th>看什么</th><th>自查问题</th></tr></thead><tbody>
+<tr><td data-l="项目">切题</td><td data-l="看什么">回应题目关键词与限定</td><td data-l="自查">有没有跑题、硬拼两个主题？</td></tr>
+<tr><td data-l="项目">结构</td><td data-l="看什么">三段、每段中心句</td><td data-l="自查">开头亮观点、结尾回扣了吗？</td></tr>
+<tr><td data-l="项目">语言</td><td data-l="看什么">主谓、时态、搭配、拼写</td><td data-l="自查">高级词搭配对吗？一句只升级1—2个？</td></tr>
+<tr><td data-l="项目">字数</td><td data-l="看什么">120—180词</td><td data-l="自查">数过词数了吗？</td></tr>
+<tr><td data-l="项目">格式</td><td data-l="看什么">应用文称呼署名</td><td data-l="自查">建议信/通知格式完整吗？</td></tr>
+<tr><td data-l="项目">卷面</td><td data-l="看什么">分段、涂改、字迹</td><td data-l="自查">段落清楚、少涂改吗？</td></tr>
+</tbody></table>
+<h3>翻译采分点表</h3>
+<table><thead><tr><th>项目</th><th>看什么</th><th>自查问题</th></tr></thead><tbody>
+<tr><td data-l="项目">主干</td><td data-l="看什么">主谓宾完整</td><td data-l="自查">每句有主语吗？</td></tr>
+<tr><td data-l="项目">逻辑</td><td data-l="看什么">连接词与原文一致</td><td data-l="自查">有没有硬加therefore/in conclusion？</td></tr>
+<tr><td data-l="项目">词块</td><td data-l="看什么">固定译法</td><td data-l="自查">rural revitalization等写对了吗？</td></tr>
+<tr><td data-l="项目">语法</td><td data-l="看什么">时态、单复数、冠词、被动</td><td data-l="自查">a healthy diet的a漏了吗？</td></tr>
+<tr><td data-l="项目">拼写</td><td data-l="看什么">专有名词、长词</td><td data-l="自查">the Spring Festival大写了吗？</td></tr>
+</tbody></table>
+<h3>错题本模板</h3>
+<table><thead><tr><th>日期</th><th>题型</th><th>错误句</th><th>错误类型</th><th>正确表达</th><th>复习次数</th></tr></thead><tbody>
+<tr><td data-l="日期">____</td><td data-l="题型">作文/翻译</td><td data-l="错误句">____</td><td data-l="类型">主谓/搭配/时态/拼写</td><td data-l="正确">____</td><td data-l="次数">0 / 1 / 2 / 3</td></tr>
+<tr><td data-l="日期">____</td><td data-l="题型">作文/翻译</td><td data-l="错误句">____</td><td data-l="类型">____</td><td data-l="正确">____</td><td data-l="次数">0 / 1 / 2 / 3</td></tr>
+</tbody></table>
+<h3>间隔复习安排与限时训练记录</h3>
+<p>间隔复习：当天订正并重写错句；第2天遮住中文说搭配；第4天限时重写同类题；第7天只看★★★速览卡自测。</p>
+<table><thead><tr><th>日期</th><th>题型</th><th>用时</th><th>自评分</th><th>主要问题</th><th>下次改进</th></tr></thead><tbody>
+<tr><td data-l="日期">____</td><td data-l="题型">作文</td><td data-l="用时">30分钟内</td><td data-l="分">__/15</td><td data-l="问题">____</td><td data-l="改进">____</td></tr>
+<tr><td data-l="日期">____</td><td data-l="题型">翻译</td><td data-l="用时">25分钟内</td><td data-l="分">__/15</td><td data-l="问题">____</td><td data-l="改进">____</td></tr>
+</tbody></table>
+<h3>写完自查清单</h3>
+<ul class="checklist"><li>切题</li><li>三段结构</li><li>每段1个连接词</li><li>主谓一致</li><li>时态</li><li>单复数与冠词</li><li>高级词搭配</li><li>拼写</li><li>字数120—180</li><li>应用文格式</li><li>答题卡区域与条形码</li></ul>
+<h3>今晚计划</h3>
+<ul class="checklist"><li>看押题表选2—3篇范文</li><li>背句式骨架并换主题词造句</li><li>默写范文1、范文2、范文5</li><li>翻译段1—5先译后对照</li><li>限时写一篇，提交批改/发菠萝椰批改</li><li>按模块7逐条检查易错</li><li>错题写入错题本</li></ul>
+</section>
+
+<!-- 模块9 -->
+<section class="module" id="m9">
+<div class="mhead c9"><h2>模块9 应用文格式卡</h2><p class="do"><b>这个区块做什么：</b>记格式与必背句，应用文不用议论文套句。</p></div>
+<h3>建议信</h3><p>格式：Dear Sir or Madam, → 目的句 → 问题与建议 → 礼貌收尾 → Yours sincerely, 署名<br>必背句：<span class="en">I am writing to offer suggestions on...</span> 我写信就……提出建议。<span class="en">I would appreciate it if you could take my suggestions into account.</span> 若您能考虑我的建议，我将不胜感激。<br>常见错误：无称呼、无署名、建议不具体。</p>
+<h3>通知</h3><p>格式：Notice（标题）→ 时间、地点、内容、参加方式 → 联系人<br>必背句：<span class="en">All students are welcome to join.</span> 欢迎所有学生参加。<span class="en">Please sign up before Friday.</span> 请在周五前报名。<br>常见错误：漏时间地点、漏联系人。</p>
+<h3>倡议书</h3><p>格式：标题 → 背景与问题 → 倡议措施 → 号召结尾<br>必背句：<span class="en">Let us take action together.</span> 让我们一起行动。<span class="en">Small actions can make a big difference.</span> 小行动能带来大改变。<br>常见错误：只有口号无具体措施、无号召结尾。</p>
+<h3>演讲稿</h3><p>格式：Good morning, everyone. → 主题 → 论证与例子 → 感谢结尾<br>必背句：<span class="en">It is my honor to speak here.</span> 很荣幸在此演讲。<span class="en">Thank you for listening.</span> 感谢聆听。<br>常见错误：无称呼、无感谢、口语过重。</p>
+<h3>投诉信/申请信（★★了解）</h3><p>格式：Dear..., → 问题/申请事项 → 具体请求 → 礼貌收尾署名<br>必背句：<span class="en">I would appreciate your prompt reply.</span> 感谢您的及时回复。<span class="en">I am writing to apply for...</span> 我写信申请……<br>常见错误：语气过激、请求不明确。</p>
+</section>
+
+<!-- 模块10 -->
+<section class="module" id="m10">
+<div class="mhead c10"><h2>模块10 考前速览与来源维护</h2><p class="do"><b>这个区块做什么：</b>最后10分钟只看这一页★★★。</p></div>
+<div class="kcard"><b>考前10分钟速览卡：</b><span class="star">★★★</span> <span class="en">In recent years...</span> 近年来……；<span class="en">From my perspective...</span> 依我所见……；<span class="en">Firstly... For example...</span> 首先……例如……；<span class="en">Moreover... contributes to doing/名词</span> 此外……有助于……；<span class="en">On the one hand... on the other hand...</span> 一方面……另一方面……；<span class="en">In conclusion, only by doing... can we...</span> 总之只有通过……才能……（不确定改正常语序）；<span class="en">With the development of...</span> 随着……的发展；<span class="en">originated in... and is still widely used today</span> 起源于……至今广为使用；<span class="en">conducive to</span> 有利于；<span class="en">instrumental in</span> 在……中起重要作用；<span class="en">rural revitalization</span> 乡村振兴；<span class="en">attach great importance to</span> 高度重视；<span class="en">however / moreover / therefore</span> 然而/此外/因此（每段1个）。</div>
+<p><b>考场易错提醒：</b>because与so、although与but不同句；people are；contributes to后接名词/动名词；because接从句、because of接名词短语；答题卡不错位、贴条形码；字数120—180。</p>
+<h3>来源说明与更新记录</h3>
+<p>来源说明：13:30详细版底稿，已合并12:40—13:20第二轮17个来源及中高级补充8个来源（B站、知乎、新东方等公开备考材料）；押题为UP主/备考观点，非官方；例句与范文为备考自编句，非官方范文。整理日期：2026-12-11。各模块来源类型：模块1押题归纳，模块2—4词句归纳，模块5—6自编范文与段落，模块7—10编辑整理；无单独标注日期的模块沿用整理日期2026-12-11。</p>
+<p>更新记录：本版修复完整度（范文9完整逐句翻译、范文10、翻译段1—5、模块7—10齐全）；删除重复套句、每篇结尾不同；范文4/6二选一拆清；词替换改为近义升级并给不可替换场景；修正句式语法说明；补原编号→新编号映射与押题表；箭头同行、模块2分类；补学习闭环。</p>
+<h3>合并说明（原区块 → 新版模块）</h3>
+<table><thead><tr><th>原区块</th><th>新版模块</th></tr></thead><tbody>
+<tr><td data-l="原">区块1 押题</td><td data-l="新">模块1 高频主题与押题</td></tr>
+<tr><td data-l="原">区块2 词替换 + 中高级补充</td><td data-l="新">模块2 词汇替换升级</td></tr>
+<tr><td data-l="原">区块3 句式模板</td><td data-l="新">模块3 句式模板升级</td></tr>
+<tr><td data-l="原">区块4 连接词</td><td data-l="新">模块4 逻辑连接词</td></tr>
+<tr><td data-l="原">区块5 范文默写</td><td data-l="新">模块5 完整范文系统</td></tr>
+<tr><td data-l="原">区块6 翻译练习</td><td data-l="新">模块6 翻译段落系统</td></tr>
+<tr><td data-l="原">区块7 今晚计划+易错</td><td data-l="新">模块7 语法急救 + 模块8 练习闭环</td></tr>
+<tr><td data-l="原">补充：应用文格式</td><td data-l="新">模块9 应用文格式卡</td></tr>
+<tr><td data-l="原">补充：速览与来源</td><td data-l="新">模块10 考前速览与来源维护</td></tr>
+</tbody></table>
+<p style="text-align:center;color:var(--muted)">— 全文完 —</p>
+</section>
+</div>
+<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 回顶部</button>
+<script>
+var originalHTML={};
+function clearMarks(){document.querySelectorAll('mark').forEach(function(m){var t=document.createTextNode(m.textContent);m.parentNode.replaceChild(t,m)});document.getElementById('searchInfo').textContent='在手机浏览器里打开本页，输入词就能搜到并高亮，点结果会自动跳过去。';}
+document.getElementById('clearSearch').onclick=function(){document.getElementById('q').value='';clearMarks();};
+document.getElementById('doSearch').onclick=doSearch;
+document.getElementById('q').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doSearch();}});
+function doSearch(){clearMarks();var q=document.getElementById('q').value.trim();if(!q)return;var count=0,first=null;var walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT,{acceptNode:function(n){if(n.parentNode.closest('.searchbar,script,style'))return NodeFilter.FILTER_REJECT;return n.nodeValue.toLowerCase().indexOf(q.toLowerCase())>-1?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);nodes.forEach(function(node){var idx=node.nodeValue.toLowerCase().indexOf(q.toLowerCase());var frag=document.createDocumentFragment();var rest=node.nodeValue;var low=rest.toLowerCase();var pos=0;while(true){var i=low.indexOf(q.toLowerCase(),pos);if(i<0)break;frag.appendChild(document.createTextNode(rest.slice(pos,i)));var mk=document.createElement('mark');mk.textContent=rest.slice(i,i+q.length);frag.appendChild(mk);if(!first)first=mk;count++;pos=i+q.length;}frag.appendChild(document.createTextNode(rest.slice(pos)));node.parentNode.replaceChild(frag,node);});document.getElementById('searchInfo').textContent=count?('找到 '+count+' 处「'+q+'」，已高亮，第一处已定位。'):('没有找到「'+q+'」，换个词试试。');if(first)first.scrollIntoView({behavior:'smooth',block:'center'});}
+document.getElementById('expandAll').onclick=function(){document.querySelectorAll('details').forEach(function(d){d.open=true})};
+document.getElementById('collapseAll').onclick=function(){document.querySelectorAll('details').forEach(function(d){d.open=false})};
+</script>
+</body>
+</html>
